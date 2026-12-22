@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NYE 2027 at Liberty Square Gym</title>
+<meta name="description" content="Dec 31, 10pm-2am. Free entry. Liberty Square Gym, 556 North 400 E, Provo, UT.">
+<meta name="theme-color" content="#8fcbfa">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#8fcbfa;color:#121c22;font:500 17px/1.4 Montserrat,Arial,sans-serif;padding:16px max(16px,env(safe-area-inset-left)) 32px}
+main{max-width:440px;margin:auto}
+h1{font-weight:900;font-size:clamp(46px,15.2vw,68px);line-height:1;letter-spacing:-.05em;text-align:center;margin-bottom:12px;white-space:nowrap}
+.player{position:relative;background:#000;border-radius:20px;overflow:hidden;aspect-ratio:9/16;max-height:calc(100svh - 100px);margin:auto}
+video{cursor:pointer;display:block;width:100%;height:100%;object-fit:contain}
+a:focus-visible{outline:3px solid #121c22;outline-offset:3px}
+h2{font-weight:900;font-size:42px;line-height:1;letter-spacing:-.04em;margin:28px 0 8px}
+p{margin-bottom:14px}
+b{font-weight:700}
+a{color:inherit;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>NYE 2027</h1>
+<div class="player">
+<video id="v" src="video.mp4" poster="poster.jpg" loop playsinline controls preload="auto" aria-label="Footage from a prior event"></video>
+</div>
+<h2>Dec 31</h2>
+<p>10pm-2am, <b>free entry</b></p>
+<p><b>Liberty Square Gym</b><br><a href="https://maps.apple.com/?q=556+North+400+E,+Provo,+UT+84606">556 North 400 E, Provo, UT 84606</a></p>
+<p><b>DJ: MIXXIT | HG FREE</b></p>
+</main>
+<script>
+const v=document.getElementById('v'),page=document.querySelector('main');
+// Start with sound if the browser allows it; otherwise start muted and
+// turn sound on at the first tap or key press.
+function soundOn(e){
+  if(e.target.closest&&e.target.closest('a'))return;
+  v.muted=false;v.controls=true;v.play().catch(()=>{});
+  page.removeEventListener('click',soundOn);
+  document.removeEventListener('keydown',soundOn);
+}
+v.play().catch(()=>{
+  v.muted=true;
+  v.play().then(()=>{
+    v.controls=false;
+    page.addEventListener('click',soundOn);
+    document.addEventListener('keydown',soundOn);
+  }).catch(()=>{v.muted=false;v.controls=true});
+});
+</script>
+</body>
+</html>
